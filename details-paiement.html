@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Paiement</title>
+
+<style>
+body{
+font-family:Arial;
+background:white;
+padding:20px;
+margin:0;
+}
+
+h2{
+text-align:center;
+color:#2f5cff;
+}
+
+.amount{
+text-align:center;
+font-size:35px;
+font-weight:bold;
+margin-top:20px;
+}
+
+.title{
+text-align:center;
+font-size:20px;
+margin-top:10px;
+}
+
+.timer{
+text-align:center;
+font-size:28px;
+color:red;
+margin-top:20px;
+font-weight:bold;
+}
+
+.box{
+margin-top:30px;
+border:1px solid #ddd;
+padding:20px;
+border-radius:20px;
+}
+
+.instructions{
+margin-bottom:20px;
+line-height:1.8;
+font-size:17px;
+}
+
+.row{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-top:15px;
+}
+
+button{
+background:#2f5cff;
+color:white;
+border:none;
+padding:8px 15px;
+border-radius:10px;
+cursor:pointer;
+}
+
+.upload{
+margin-top:20px;
+padding:30px;
+border:2px dashed #999;
+text-align:center;
+border-radius:15px;
+}
+
+input{
+margin-top:10px;
+}
+
+.final-btn{
+width:100%;
+padding:15px;
+margin-top:20px;
+font-size:18px;
+background:#2f5cff;
+color:white;
+border:none;
+border-radius:15px;
+}
+
+#msg{
+text-align:center;
+margin-top:15px;
+font-weight:bold;
+color:green;
+}
+
+/* POPUP */
+.popup{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.6);
+display:flex;
+justify-content:center;
+align-items:center;
+z-index:1000;
+}
+
+.popup-content{
+background:white;
+padding:25px;
+border-radius:15px;
+width:90%;
+max-width:400px;
+text-align:center;
+position:relative;
+}
+
+.close{
+position:absolute;
+top:10px;
+right:15px;
+font-size:22px;
+cursor:pointer;
+font-weight:bold;
+}
+
+.popup-content p{
+margin:10px 0;
+line-height:1.5;
+}
+
+.popup-btn{
+margin-top:15px;
+padding:10px 20px;
+background:#2f5cff;
+color:white;
+border:none;
+border-radius:10px;
+cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<!-- POPUP -->
+<div class="popup" id="popup">
+<div class="popup-content">
+<span class="close" onclick="fermerPopup()">✖</span>
+
+<p><b>Tous les services sont rétablis</b></p>
+
+<p>Moov Money et toutes les autres banques prises en charge fonctionnent désormais parfaitement.</p>
+
+<p>Tous les services, y compris Moov Money, sont désormais pleinement opérationnels et disponibles pour vos paiements.</p>
+
+<button class="popup-btn" onclick="fermerPopup()">Je comprends</button>
+</div>
+</div>
+
+<div class="amount">10 000 FCFA</div>
+
+<div class="title">Achat de code BPC</div>
+
+<div class="timer" id="timer">30:00</div>
+
+<div class="box">
+
+<div class="instructions">
+
+<p><b>Instructions :</b></p>
+
+<p>1. Copiez les détails du compte ci-dessous.</p>
+
+<p>2. Ouvrez votre application bancaire et effectuez un virement.</p>
+
+<p>3. Téléchargez une capture de votre preuve du paiement.</p>
+<p>4.Cliquez sur "j'ai effectué ce virement bancaire".</p>
+
+</div>
+
+<div class="row">
+<span>Montant du code :</span>
+<span>10 000 FCFA</span>
+<button onclick="copyText('10000 FCFA')">Copier</button>
+</div>
+
+<div class="row">
+<span>Numéro du compte :</span>
+<span>60868294</span>
+<button onclick="copyText('60868294')">Copier</button>
+</div>
+
+<div class="row">
+<span>Nom de la banque :</span>
+<span>Moov Money</span>
+</div>
+
+<div class="row">
+<span>Nom du compte :</span>
+<span>PASCELINE EZIN</span>
+</div>
+
+<div>
+<p>Deposit crypto</p>
+<span>OxO9b6cbfd01683ee389FCBE2f35D674f902f8d4Fd</span>
+<button onclick="copyText('OxO9b6cbfd01683ee389FCBE2f35D674f902f8d4Fd')">Copier</button>
+</div>
+
+<div class="upload">
+<p>Appuyez pour télécharger une capture d'écran</p>
+<input type="file" id="preuve">
+</div>
+
+<button class="final-btn" onclick="envoyer()">
+Effectuez ce virement bancaire
+</button>
+
+<p id="msg"></p>
+
+</div>
+
+<script>
+function copyText(text){
+navigator.clipboard.writeText(text);
+alert("Copié");
+}
+
+function envoyer(){
+let fichier = document.getElementById("preuve").files.length;
+
+if(fichier === 0){
+document.getElementById("msg").style.color = "red";
+document.getElementById("msg").innerHTML =
+"❌ Veuillez insérer votre preuve de paiement.";
+return;
+}
+
+document.getElementById("msg").style.color = "green";
+document.getElementById("msg").innerHTML =
+"⏳ Votre demande est en attente de confirmation.";
+}
+
+/* FERMER POPUP */
+function fermerPopup(){
+document.getElementById("popup").style.display = "none";
+}
+
+let temps = 1800;
+
+function updateTimer(){
+let minutes = Math.floor(temps/60);
+let secondes = temps%60;
+
+document.getElementById("timer").innerHTML =
+minutes + ":" + (secondes<10 ? "0"+secondes : secondes);
+
+temps--;
+
+if(temps<0){
+clearInterval(compteur);
+document.getElementById("timer").innerHTML="Temps écoulé";
+}
+}
+
+let compteur = setInterval(updateTimer,1000);
+</script>
+
+</body>
+</html>

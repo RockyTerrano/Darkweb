@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Achat de crédit</title>
+
+<style>
+body{
+margin:0;
+font-family:Arial;
+background:#3563f0;
+color:white;
+}
+
+.topbar{
+background:#2f5cff;
+padding:18px;
+font-size:22px;
+font-weight:bold;
+}
+
+.container{
+padding:20px;
+}
+
+/* CARD */
+.card{
+background:white;
+color:black;
+border-radius:20px;
+padding:20px;
+margin-bottom:20px;
+box-shadow:0 4px 10px rgba(0,0,0,0.2);
+}
+
+/* INPUT */
+label{
+font-size:14px;
+color:#555;
+}
+
+input, select{
+width:100%;
+padding:12px;
+margin:8px 0 15px;
+border-radius:10px;
+border:1px solid #ddd;
+}
+
+/* QUICK BUTTON */
+.quick{
+display:flex;
+gap:10px;
+margin-bottom:15px;
+}
+
+.quick button{
+flex:1;
+padding:10px;
+border:none;
+border-radius:10px;
+background:#eee;
+cursor:pointer;
+}
+
+/* ACTION */
+.pay{
+width:100%;
+padding:15px;
+background:#20c45a;
+color:white;
+border:none;
+border-radius:12px;
+font-size:18px;
+}
+
+/* HISTORY */
+.history{
+margin-top:20px;
+font-size:14px;
+color:#333;
+}
+</style>
+</head>
+
+<body>
+
+<div class="topbar">📱 Achat de crédit</div>
+
+<div class="container">
+
+<div class="card">
+
+<label>Numéro</label>
+<input type="text" placeholder="Ex: 97000000">
+
+<label>Opérateur</label>
+<select>
+<option>MTN</option>
+<option>Moov</option>
+<option>Celtiis</option>
+</select>
+
+<label>Montant</label>
+
+<div class="quick">
+<button>1000</button>
+<button>2000</button>
+<button>5000</button>
+</div>
+
+<input type="number" placeholder="Autre montant">
+
+<button class="pay">Payer</button>
+
+</div>
+
+<div class="card history">
+<h3>Historique</h3>
+<p>Aucune transaction récente</p>
+</div>
+
+</div>
+
+</body>
+</html>

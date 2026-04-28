@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Traitement</title>
+
+<style>
+body{
+font-family:Arial;
+background:white;
+text-align:center;
+padding:40px;
+}
+
+h2{
+color:#2f5cff;
+margin-top:100px;
+}
+
+p{
+font-size:18px;
+}
+
+.barre{
+width:90%;
+height:25px;
+background:#ddd;
+margin:auto;
+border-radius:20px;
+overflow:hidden;
+margin-top:30px;
+}
+
+.progress{
+height:100%;
+width:0%;
+background:#2f5cff;
+animation:charger 10s linear forwards;
+}
+
+@keyframes charger{
+from{width:0%;}
+to{width:100%;}
+}
+</style>
+</head>
+
+<body>
+
+<h2>Traitement de votre demande</h2>
+
+<p>Veuillez patienter pendant que nous préparons les détails de votre paiement.</p>
+
+<div class="barre">
+<div class="progress"></div>
+</div>
+
+<script>
+setTimeout(function(){
+window.location.href="details-paiement.html";
+},10000);
+</script>
+
+</body>
+</html>

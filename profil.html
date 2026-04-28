@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Profil</title>
+
+<style>
+body{
+margin:0;
+font-family:Arial;
+background:#3563f0;
+color:white;
+}
+
+.topbar{
+background:#2f5cff;
+padding:18px;
+font-size:22px;
+font-weight:bold;
+}
+
+.container{
+padding:20px;
+text-align:center;
+}
+
+.avatar{
+width:80px;
+height:80px;
+border-radius:50%;
+background:white;
+margin:auto;
+margin-bottom:15px;
+}
+
+.card{
+background:white;
+color:black;
+padding:20px;
+border-radius:20px;
+margin-top:15px;
+}
+
+button{
+margin-top:15px;
+padding:10px 20px;
+border:none;
+border-radius:10px;
+background:#2f5cff;
+color:white;
+}
+</style>
+</head>
+
+<body>
+
+<div class="topbar">👤 Profil</div>
+
+<div class="container">
+
+<div class="avatar"></div>
+
+<h3 id="name"></h3>
+<p id="email"></p>
+
+<div class="card">
+<p>Paramètres du compte</p>
+<button>Modifier profil</button>
+<button>Changer mot de passe</button>
+</div>
+
+<button style="background:red;">Déconnexion</button>
+
+</div>
+
+<script>
+document.getElementById("name").innerText = localStorage.getItem("username");
+document.getElementById("email").innerText = localStorage.getItem("email");
+</script>
+
+</body>
+</html>

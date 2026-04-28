@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>DARKWEB PAY</title>
+
+<style>
+body{
+margin:0;
+font-family:Arial,sans-serif;
+background:#3563f0;
+color:white;
+}
+
+.topbar{
+background:#2f5cff;
+padding:20px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+font-size:28px;
+font-weight:bold;
+}
+
+.success{
+background:#20c45a;
+margin:20px;
+padding:20px;
+border-radius:20px;
+font-size:22px;
+box-shadow:0 4px 10px rgba(0,0,0,0.2);
+}
+
+.user{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:20px;
+font-size:28px;
+font-weight:bold;
+}
+
+.balance-card{
+background:#4a74ff;
+margin:20px;
+padding:20px;
+border-radius:25px;
+box-shadow:0 4px 10px rgba(0,0,0,0.2);
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+.withdraw{
+background:white;
+color:#2f5cff;
+padding:15px 35px;
+border-radius:30px;
+font-weight:bold;
+text-decoration:none;
+border:none;
+cursor:pointer;
+}
+
+.services{
+background:white;
+margin:20px;
+padding:20px;
+border-radius:25px;
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:15px;
+color:black;
+text-align:center;
+}
+
+.service-box{
+background:#f5f5f5;
+padding:15px;
+border-radius:15px;
+font-size:18px;
+text-decoration:none;
+color:black;
+display:block;
+}
+
+.section-title{
+font-size:30px;
+font-weight:bold;
+padding-left:20px;
+margin-top:20px;
+}
+
+.info{
+background:linear-gradient(45deg,#3d5afe,#b000ff);
+margin:20px;
+padding:20px;
+border-radius:25px;
+}
+
+.info-box{
+background:#4a50ff;
+padding:20px;
+border-radius:20px;
+font-size:20px;
+line-height:1.8;
+}
+
+.transactions{
+background:white;
+color:black;
+margin:20px;
+padding:20px;
+border-radius:25px;
+min-height:150px;
+}
+
+.bottom{
+position:fixed;
+bottom:0;
+left:0;
+right:0;
+background:white;
+display:flex;
+justify-content:space-around;
+padding:15px;
+font-size:18px;
+color:#2f5cff;
+font-weight:bold;
+}
+
+/* POPUP */
+.popup{
+position:fixed;
+bottom:-100%;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.6);
+display:flex;
+justify-content:center;
+align-items:flex-end;
+transition:0.5s;
+z-index:999;
+}
+
+.popup.show{
+bottom:0;
+}
+
+.popup-content{
+background:white;
+color:black;
+width:100%;
+max-width:400px;
+padding:20px;
+border-radius:20px 20px 0 0;
+text-align:center;
+position:relative;
+animation:slideUp 0.5s ease;
+}
+
+@keyframes slideUp{
+from{transform:translateY(100%);}
+to{transform:translateY(0);}
+}
+
+.close{
+position:absolute;
+top:10px;
+right:15px;
+font-size:22px;
+cursor:pointer;
+font-weight:bold;
+}
+
+.popup-content button{
+margin:10px;
+padding:10px 20px;
+border:none;
+border-radius:10px;
+background:#2f5cff;
+color:white;
+cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<!-- POPUP -->
+<div id="popup" class="popup">
+  <div class="popup-content">
+    <span class="close" onclick="fermerPopup()">✖</span>
+
+    <h3>Bienvenue</h3>
+    <p id="popupEmail"></p>
+
+    <p>Vous avez reçu un plafond de 300 000 XOF à retirer chaque jour.</p>
+
+    <p style="color:red;">
+    Ne réinitialisez pas avant demain sinon risque de blocage.
+    </p>
+
+    <button onclick="reinitialiser()">Réinitialiser</button>
+    <button onclick="fermerPopup()">Fermer</button>
+  </div>
+</div>
+
+<div class="topbar">
+☰ DARKWEB PAY 🔔
+</div>
+
+<div class="success" id="messageBox"></div>
+
+<div class="user">
+<div>Salut, <span id="username"></span></div>
+<div>🔔</div>
+</div>
+
+<div class="balance-card">
+<div>Votre solde</div>
+<div>300 000 XOF</div>
+<button class="withdraw" onclick="window.location.href='withdraw.html'">Retirer</button>
+</div>
+
+<div class="services">
+<a href="code.html" class="service-box">Acheter BPC</a>
+<a href="watch.html" class="service-box">Montre</a>
+<a href="airtime.html" class="service-box">Temps d’antenne</a>
+<a href="data.html" class="service-box">Données</a>
+</div>
+
+<div class="section-title">Plus de services</div>
+
+<div class="services">
+<a href="soutien.html" class="service-box">Soutien</a>
+<a href="reference.html" class="service-box">Référence</a>
+<a href="histoire.html" class="service-box">Histoire</a>
+<a href="profil.html" class="service-box">Profil</a>
+</div>
+
+<div class="info">
+<h2>Informations importantes</h2>
+
+<div class="info-box">
+1️⃣ Acheter BPC depuis le tableau de bord<br>
+2️⃣ Remplir les informations<br>
+3️⃣ Paiement requis pour activation<br>
+4️⃣ Utilisation du code pour services
+</div>
+</div>
+
+<div class="transactions">
+<h2>Transactions récentes</h2>
+<p>Aucune transaction pour le moment</p>
+</div>
+
+<div class="bottom">
+<div>► Portefeuille</div>
+<div>💬 Sociale</div>
+<div>➕</div>
+<div>📊 Stats</div>
+<div>👤 Profil</div>
+</div>
+
+<script>
+document.getElementById("username").innerText = localStorage.getItem("username");
+
+/* messages fake */
+const names = [
+"GNANCADJA Merveille","DOSSOU Grace","M'PO Daniel","ADEKOUNLE Sarah","JOHNSON L.Christian",
+"VIGNINOU Deborah","TOSSOU Samuel","OWOLAGBA Naomi","HOUNTONDJI David","MENSAH Esther"
+];
+
+function randomAmount(){
+return Math.floor(Math.random()*296000)+30000;
+}
+
+function randomName(){
+return names[Math.floor(Math.random()*names.length)];
+}
+
+function generateMessage(){
+document.getElementById("messageBox").innerHTML =
+"✔ Retrait réussi <br>" +
+randomName() + " vient de retirer " +
+randomAmount().toLocaleString() + " FCFA";
+}
+
+setInterval(generateMessage,3000);
+generateMessage();
+
+/* ===== POPUP PAR EMAIL ===== */
+
+let email = localStorage.getItem("email");
+
+/* afficher email */
+if(email){
+document.getElementById("popupEmail").innerText = email;
+}
+
+/* clé unique pour chaque email */
+let clePopup = "popupDejaVu_" + email;
+
+window.addEventListener("load", function(){
+
+if(email && !localStorage.getItem(clePopup)){
+
+setTimeout(()=>{
+document.getElementById("popup").classList.add("show");
+},500);
+
+/* enregistrer pour cet email uniquement */
+localStorage.setItem(clePopup, "true");
+
+}
+
+});
+
+/* fonctions */
+function fermerPopup(){
+document.getElementById("popup").classList.remove("show");
+}
+
+function reinitialiser(){
+alert("Réinitialisation en cours...");
+fermerPopup();
+}
+</script>
+
+</body>
+</html>
+

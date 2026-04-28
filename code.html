@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Achat BPC</title>
+
+<style>
+body{
+margin:0;
+font-family:Arial,sans-serif;
+background:white;
+color:black;
+}
+
+.topbar{
+background:white;
+padding:20px;
+font-size:28px;
+font-weight:bold;
+text-align:center;
+border-bottom:1px solid #ddd;
+color:#2f5cff;
+}
+
+.container{
+padding:20px;
+}
+
+.welcome{
+font-size:22px;
+margin-top:20px;
+font-weight:bold;
+color:black;
+}
+
+.form-box{
+background:white;
+padding:20px;
+border-radius:20px;
+border:1px solid #ccc;
+margin-top:15px;
+}
+
+label{
+display:block;
+margin-top:15px;
+font-weight:bold;
+color:black;
+}
+
+input{
+width:100%;
+padding:15px;
+margin-top:8px;
+border-radius:12px;
+border:1px solid #ccc;
+font-size:18px;
+color:black;
+background:white;
+}
+
+button{
+width:100%;
+padding:18px;
+margin-top:20px;
+border:none;
+border-radius:15px;
+background:#2f5cff;
+color:white;
+font-size:22px;
+font-weight:bold;
+cursor:pointer;
+}
+
+.info{
+margin-top:15px;
+font-size:16px;
+color:red;
+}
+p{
+text-align:center;
+font-size:18px;
+font-weight:bold;
+color:black;
+margin-top:15px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="topbar">Achat BPC</div>
+
+<div class="container">
+
+<div class="welcome">Bienvenue à nouveau</div>
+
+<div class="form-box">
+
+<label>Montant BPC</label>
+<input id="montant" type="number" placeholder="10 000F">
+
+<label>Nom et prénom</label>
+<input id="nom" type="text" placeholder="Entrer votre nom et prénom">
+
+<label>Votre Gmail</label>
+<input id="email" type="email" placeholder="Entrer votre Gmail">
+
+<button onclick="validerForm()">Payer</button>
+
+<div class="info" id="infoText"></div>
+
+</div>
+
+<p>Votre code BPC s'affichera sur l'application une fois votre paiement confirmé</p>
+</div>
+
+<script>
+function validerForm(){
+let montant = document.getElementById("montant").value;
+let nom = document.getElementById("nom").value;
+let email = document.getElementById("email").value;
+let info = document.getElementById("infoText");
+
+if(montant === "" || nom === "" || email === ""){
+    info.innerText = "Veuillez remplir tous les champs avant de continuer.";
+} else {
+    info.innerText = "";
+    window.location.href = "traitement.html";
+}
+}
+</script>
+
+</body>
+</html>

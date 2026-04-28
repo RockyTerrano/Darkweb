@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Fichierement bancaire</title>
+
+<style>
+body{
+margin:0;
+font-family:Arial,sans-serif;
+background:white;
+color:black;
+}
+
+.topbar{
+background:white;
+padding:20px;
+font-size:28px;
+font-weight:bold;
+text-align:center;
+border-bottom:1px solid #ddd;
+color:blue;
+}
+
+.container{
+padding:20px;
+}
+
+.form-box{
+background:white;
+padding:20px;
+border-radius:20px;
+}
+
+label{
+display:block;
+margin-top:15px;
+font-weight:bold;
+color:black;
+}
+
+input, select{
+width:100%;
+padding:15px;
+margin-top:8px;
+border-radius:12px;
+border:1px solid #ccc;
+font-size:18px;
+color:black;
+background:white;
+}
+
+.link{
+display:block;
+margin-top:15px;
+color:blue;
+font-weight:bold;
+text-decoration:none;
+}
+
+.balance{
+margin-top:20px;
+font-size:22px;
+font-weight:bold;
+color:black;
+}
+
+button{
+width:100%;
+padding:18px;
+margin-top:20px;
+border:none;
+border-radius:15px;
+background:blue;
+color:white;
+font-size:22px;
+font-weight:bold;
+cursor:pointer;
+}
+
+#msg{
+margin-top:15px;
+text-align:center;
+font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="topbar">Virement bancaire</div>
+
+<div class="container">
+
+<div class="form-box">
+
+<h2>Coordonnées bancaires</h2>
+
+<label>Nom de compte</label>
+<input type="text" id="nom" placeholder="Entrer nom du compte">
+
+<label>Numéro de compte</label>
+<input type="text" id="numero" placeholder="Entrer numéro du compte">
+
+<label>Sélectionner la banque</label>
+<select id="banque">
+<option value="">Choisir une banque</option>
+<option>MTN Mobile Money</option>
+<option>Celtiis Cash</option>
+<option>Moov Money</option>
+<option>Orange Money</option>
+<option>Wave</option>
+<option>Bank Transfer</option>
+<option>PayPal</option>
+<option>Visa</option>
+<option>Mastercard</option>
+<option>Acess Bank</option>
+<option>Ecobank Nigeria</option>
+<option>Bank United for Africa (UBA)</option>
+<option>Ecobank Mobile</option>
+<option>Capitek Bank</option>
+<option>Nedbank</option>
+<option>First Bank National (FNB)</option>
+<option>Zenith Bank</option>
+<option>Ghana Commercial Bank</option>
+<option>Ecobank Ghana</option>
+<option>Stanbic Bank Ghana</option>
+<option>Fidelity Bank Ghana</option>
+<option>MTN Mobile Money (Ghana)</option>
+<option>Vodafone Cash (Ghana)</option>
+<option>Afriland First Bank (Cameroon)</option>
+<option>Ecobank Cameroon</option>
+<option>Sociéte Générale Cameroon</option>
+<option>UBA Cameroon</option>
+<option>MTN Mobile Money (Cameroon)</option>
+<option>T-CASH</option>
+<option>Airtel Money</option>
+<option>Wave Mobile Money</option>
+<option>Moov Money</option>
+<option>Free Money (Senegal)</option>
+<option>Kenya Commercial Bank</option>
+<option>Standard Bank South Africa</option>
+</select>
+
+<label>Montant</label>
+<input type="number" id="montant" placeholder="Entrer montant">
+
+<label>Code BPC (Acheter BPC)</label>
+<input type="text" id="code" placeholder="Entrer code BPC">
+
+<a href="code.html" class="link">Code d'achat BPC</a>
+
+<div class="balance">
+Solde disponible : 300 000F
+</div>
+
+<button onclick="soumettre()">Soumettre</button>
+
+<p id="msg"></p>
+
+</div>
+
+</div>
+
+<script>
+function soumettre(){
+
+let nom = document.getElementById("nom").value.trim();
+let numero = document.getElementById("numero").value.trim();
+let banque = document.getElementById("banque").value;
+let montant = document.getElementById("montant").value.trim();
+let code = document.getElementById("code").value.trim();
+
+if(nom && numero && banque && montant && code){
+document.getElementById("msg").style.color = "green";
+document.getElementById("msg").innerHTML = "⏳ Soumission en cours...";
+}else{
+document.getElementById("msg").style.color = "red";
+document.getElementById("msg").innerHTML = "❌ Veuillez remplir tous les champs.";
+}
+
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Montres</title>
+
+<style>
+body{
+margin:0;
+font-family:Arial;
+background:#3563f0;
+color:white;
+}
+
+.topbar{
+background:#2f5cff;
+padding:18px;
+font-size:22px;
+font-weight:bold;
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+.container{
+padding:20px;
+}
+
+/* FILTRE */
+.filter{
+display:flex;
+gap:10px;
+margin-bottom:20px;
+}
+
+.filter button{
+flex:1;
+padding:10px;
+border:none;
+border-radius:20px;
+background:#4a74ff;
+color:white;
+cursor:pointer;
+}
+
+/* CARD PRODUIT */
+.card{
+background:white;
+color:black;
+border-radius:20px;
+padding:15px;
+margin-bottom:15px;
+box-shadow:0 4px 10px rgba(0,0,0,0.2);
+display:flex;
+gap:15px;
+align-items:center;
+}
+
+.img{
+width:80px;
+height:80px;
+background:#eee;
+border-radius:15px;
+}
+
+.details{
+flex:1;
+}
+
+.details h3{
+margin:0;
+font-size:18px;
+}
+
+.price{
+font-weight:bold;
+color:#2f5cff;
+margin:5px 0;
+}
+
+.badge{
+background:#20c45a;
+color:white;
+padding:3px 10px;
+border-radius:10px;
+font-size:12px;
+display:inline-block;
+}
+
+.buy{
+background:#2f5cff;
+color:white;
+border:none;
+padding:8px 15px;
+border-radius:10px;
+cursor:pointer;
+}
+
+/* SECTION */
+.section-title{
+margin:20px 0 10px;
+font-size:20px;
+font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="topbar">
+<span>⌚ Montres</span>
+<span>🛒</span>
+</div>
+
+<div class="container">
+
+<!-- FILTRE -->
+<div class="filter">
+<button>Toutes</button>
+<button>Luxe</button>
+<button>Sport</button>
+<button>Connectée</button>
+</div>
+
+<!-- SECTION -->
+<div class="section-title">Populaires</div>
+
+<div class="card">
+<div class="img"></div>
+<div class="details">
+<h3>Rolex Submariner</h3>
+<div class="price">250 000 XOF</div>
+<span class="badge">Top vente</span>
+</div>
+<button class="buy">Acheter</button>
+</div>
+
+<div class="card">
+<div class="img"></div>
+<div class="details">
+<h3>Apple Watch Series</h3>
+<div class="price">300 000 XOF</div>
+<span class="badge">Nouveau</span>
+</div>
+<button class="buy">Acheter</button>
+</div>
+
+<!-- SECTION -->
+<div class="section-title">Autres modèles</div>
+
+<div class="card">
+<div class="img"></div>
+<div class="details">
+<h3>Casio G-Shock</h3>
+<div class="price">85 000 XOF</div>
+</div>
+<button class="buy">Acheter</button>
+</div>
+
+<div class="card">
+<div class="img"></div>
+<div class="details">
+<h3>Fossil Classic</h3>
+<div class="price">120 000 XOF</div>
+</div>
+<button class="buy">Acheter</button>
+</div>
+
+</div>
+
+</body>
+</html>
